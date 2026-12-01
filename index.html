@@ -795,17 +795,13 @@ function scrollToTop() {
     </div>
 </div>
 
-<!-- SKRIP 1: MAIN HERO BANNER SLIDER -->
 <script>
-(() => {
     const slider = document.getElementById('slider');
     const dots = document.querySelectorAll('.dot');
     let currentIndex = 0;
     const totalSlides = 4;
-    let autoSlideTimer;
 
     function updateSlider() {
-        if (!slider) return;
         slider.style.transform = `translateX(-${currentIndex * 100}%)`;
         
         dots.forEach((dot, index) => {
@@ -834,68 +830,51 @@ function scrollToTop() {
         updateSlider();
     }
 
-    function startAutoSlide() {
-        autoSlideTimer = setInterval(nextSlide, 5000);
-    }
+    let autoSlide = setInterval(nextSlide, 5000);
 
     function resetTimer() {
-        clearInterval(autoSlideTimer);
-        startAutoSlide();
+        clearInterval(autoSlide);
+        autoSlide = setInterval(nextSlide, 5000);
     }
-
-    // Jalankan auto-slide
-    startAutoSlide();
-})();
 </script>
 
-
-<!-- SKRIP 2: PRODUCT CARD CAROUSEL (DRAG & SCROLL) -->
 <script>
-(() => {
     const slider = document.getElementById('sliderContainer');
     const leftBtn = document.getElementById('slideLeft');
     const rightBtn = document.getElementById('slideRight');
-    let autoSlideTimer;
-
-    if (!slider) return;
-
-    // 1. FUNGSI HITUNG JARAK
+    
+    // 1. FUNGSI HITUNG JARAK (Dinamis: Lebar Card + Gap)
     function getScrollStep() {
         const card = slider.querySelector('.product-card');
-        if (!card) return 300; // nilai default jika card tidak ditemukan
         const style = window.getComputedStyle(slider);
         const gap = parseInt(style.columnGap) || 20; 
         return card.offsetWidth + gap;
     }
 
     // 2. LOGIKA TOMBOL PANAH
-    if (rightBtn) {
-        rightBtn.addEventListener('click', () => {
-            slider.style.scrollBehavior = 'smooth';
-            slider.scrollLeft += getScrollStep();
-            resetTimer();
-        });
-    }
+    rightBtn.addEventListener('click', () => {
+        slider.style.scrollBehavior = 'smooth'; // Pastikan halus saat klik tombol
+        slider.scrollLeft += getScrollStep();
+        resetTimer();
+    });
 
-    if (leftBtn) {
-        leftBtn.addEventListener('click', () => {
-            slider.style.scrollBehavior = 'smooth';
-            slider.scrollLeft -= getScrollStep();
-            resetTimer();
-        });
-    }
+    leftBtn.addEventListener('click', () => {
+        slider.style.scrollBehavior = 'smooth';
+        slider.scrollLeft -= getScrollStep();
+        resetTimer();
+    });
 
-    // 3. LOGIKA MOUSE DRAG
+    // 3. LOGIKA MOUSE DRAG (Perbaikan Detail)
     let isDown = false;
     let startX;
     let scrollLeftPos;
 
     slider.addEventListener('mousedown', (e) => {
         isDown = true;
-        resetTimer();
-        slider.classList.add('active');
-        slider.style.scrollBehavior = 'auto';
-        slider.style.scrollSnapType = 'none';
+        resetTimer(); // Berhentikan timer saat user mulai drag
+        slider.classList.add('active'); // Opsional: untuk styling kursor di CSS
+        slider.style.scrollBehavior = 'auto'; // Matikan smooth agar tarikan instan
+        slider.style.scrollSnapType = 'none'; // Matikan magnet snap agar tidak melawan tarikan
         
         startX = e.pageX - slider.offsetLeft;
         scrollLeftPos = slider.scrollLeft;
@@ -906,8 +885,8 @@ function scrollToTop() {
         isDown = false;
         slider.classList.remove('active');
         slider.style.scrollBehavior = 'smooth'; 
-        slider.style.scrollSnapType = 'x mandatory';
-        resetTimer();
+        slider.style.scrollSnapType = 'x mandatory'; // Hidupkan kembali snap
+        resetTimer(); // Mulai lagi timer auto-slide
     };
 
     slider.addEventListener('mouseleave', endDragging);
@@ -915,15 +894,17 @@ function scrollToTop() {
 
     slider.addEventListener('mousemove', (e) => {
         if (!isDown) return;
-        e.preventDefault();
+        e.preventDefault(); // Cegah seleksi teks/gambar
         const x = e.pageX - slider.offsetLeft;
-        const walk = (x - startX) * 2;
+        const walk = (x - startX) * 2; // Sensitivitas (bisa diubah)
         slider.scrollLeft = scrollLeftPos - walk;
     });
 
-    // 4. LOGIKA AUTO SLIDE
+    // 4. LOGIKA AUTO SLIDE (Lebih Stabil)
+    let autoSlide;
+
     function startAutoSlide() {
-        autoSlideTimer = setInterval(() => {
+        autoSlide = setInterval(() => {
             const isAtEnd = slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth - 10;
             
             if (isAtEnd) {
@@ -935,18 +916,18 @@ function scrollToTop() {
     }
 
     function resetTimer() {
-        clearInterval(autoSlideTimer);
+        clearInterval(autoSlide);
         startAutoSlide();
     }
 
+    // Jalankan pertama kali
     startAutoSlide();
 
-    // Prevent drag bawaan browser pada gambar
+    // Tambahan: Pastikan gambar tidak bisa di-drag secara default browser
     slider.querySelectorAll('img').forEach(img => {
         img.style.userSelect = 'none';
         img.setAttribute('draggable', 'false');
     });
-})();
 </script>
 
 <!-------------------------------------------------------------------------NEW RELEASE PRODUCT FLYER ADEN HIJAB-------------------------------------------------------------------------------->
@@ -1019,8 +1000,8 @@ function scrollToTop() {
                 New Release</div>
                 <a href="aden-hijab/products/sandhangan-jiwa-dress-kids-lengan-panjang=seroja.html" class="flex flex-col h-full">
             <div class="relative bg-stone-200 overflow-hidden md:aspect-auto">
-                <img src="images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-07-12-instagram.webp" class="w-full h-full object-cover transition duration-500">
-                <img src="images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-07-14-instagram.webp" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-400 group-hover:opacity-100">
+                <img src="images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-07-12-Instagram.webp" class="w-full h-full object-cover transition duration-500">
+                <img src="images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-07-14-Instagram.webp" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-400 group-hover:opacity-100">
             </div>
             <div class="p-3 md:p-4">
                 <h4 class="text-[11px] md:text-sm font-medium">Dress Kids Lengan Panjang Sandhangan Jiwa</h4>
@@ -1038,6 +1019,162 @@ function scrollToTop() {
     </div>
 </div>                              
     </main>
+
+<!-------------------------------------------------------------------------PRE-ORDER PRODUCT SECTION-------------------------------------------------------------------------------->
+<section class="max-w-7xl mx-auto px-2 py-12 sm:px-6 border-t border-stone-200/70">
+    <div class="max-w-8xl mx-auto px-4">
+        <!-- Header Section -->
+        <div class="text-center mb-8 fade-up-element">
+            <span class="text-[10px] font-bold tracking-[0.25em] text-[#90753a] uppercase block mb-1">Exclusive Batch</span>
+            <h3 class="text-2xl text-stone-800 uppercase tracking-wide">Pre-Order Collection</h3>
+        </div>
+
+        <!-- Grid Product Card Pre-Order -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 fade-up-element">
+
+            <!-- Product Card 1 -->
+            <div class="relative bg-white overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] flex flex-col justify-between group border border-stone-100">
+                <!-- Badge Pre-Order -->
+                <div class="absolute top-2 left-2 md:top-3 md:left-3 z-10 bg-[#90753a] text-white 
+                            text-[7px] md:text-[10px] font-bold px-2 py-0.5 md:px-2.5 md:py-1 tracking-[0.15em] md:tracking-widest uppercase shadow-sm">
+                    Pre-Order
+                </div>
+
+                <div>
+                    <!-- Gambar Produk -->
+                    <a href="aden-hijab/informations/kemitraan.html" class="block relative bg-stone-200 overflow-hidden aspect-[3/4]">
+                        <img src="images/amerta-laksmi/nature-black-style-1.webp" 
+                             alt="Dress Mom Style 1 Amerta Laksmi" 
+                             class="w-full h-full object-cover transition duration-500">
+                        <img src="images/amerta-laksmi/nature-black-style-13.webp" 
+                             alt="Dress Mom Style 1 Amerta Laksmi Hover" 
+                             class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-400 group-hover:opacity-100">
+                    </a>
+
+                    <!-- Info Produk -->
+                    <div class="p-3 md:p-4 pb-2">
+                        <h4 class="text-[11px] md:text-sm font-medium text-stone-800 line-clamp-2">
+                            Dress Mom Style 1 Set Scarf Amerta Laksmi
+                        </h4>
+                        <p class="text-stone-400 text-[9px] md:text-xs mt-1">Nature Black</p>
+                        <p class="text-stone-800 text-[10px] md:text-sm font-semibold mt-1 tracking-tight">Rp 740.000</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Pesan Sekarang -> Info Kemitraan -->
+                <div class="p-3 md:p-4 pt-2">
+                    <a href="aden-hijab/informations/kemitraan.html" 
+                       class="block w-full text-center bg-[#90753a] text-white text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] py-2.5 md:py-3 hover:bg-[#765919] transition-all duration-300 shadow-sm">
+                        Pesan Sekarang
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="relative bg-white overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] flex flex-col justify-between group border border-stone-100">
+                <div class="absolute top-2 left-2 md:top-3 md:left-3 z-10 bg-[#90753a] text-white 
+                            text-[7px] md:text-[10px] font-bold px-2 py-0.5 md:px-2.5 md:py-1 tracking-[0.15em] md:tracking-widest uppercase shadow-sm">
+                    Pre-Order
+                </div>
+
+                <div>
+                    <a href="aden-hijab/informations/kemitraan.html" class="block relative bg-stone-200 overflow-hidden aspect-[3/4]">
+                        <img src="images/larasmaya/jingga-dress-kids-panjang1.webp" 
+                             alt="Dress Kids Larasmaya" 
+                             class="w-full h-full object-cover transition duration-500">
+                        <img src="images/larasmaya/jingga-dress-kids-panjang2.webp" 
+                             alt="Dress Kids Larasmaya Hover" 
+                             class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-400 group-hover:opacity-100">
+                    </a>
+
+                    <div class="p-3 md:p-4 pb-2">
+                        <h4 class="text-[11px] md:text-sm font-medium text-stone-800 line-clamp-2">
+                            Dress Kids Lengan Panjang Larasmaya
+                        </h4>
+                        <p class="text-stone-400 text-[9px] md:text-xs mt-1">Jingga</p>
+                        <p class="text-stone-800 text-[10px] md:text-sm font-semibold mt-1 tracking-tight">Rp 125.000 - Rp 560.000</p>
+                    </div>
+                </div>
+
+                <div class="p-3 md:p-4 pt-2">
+                    <a href="aden-hijab/informations/kemitraan.html" 
+                       class="block w-full text-center bg-[#90753a] text-white text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] py-2.5 md:py-3 hover:bg-[#765919] transition-all duration-300 shadow-sm">
+                        Pesan Sekarang
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="relative bg-white overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] flex flex-col justify-between group border border-stone-100">
+                <div class="absolute top-2 left-2 md:top-3 md:left-3 z-10 bg-[#90753a] text-white 
+                            text-[7px] md:text-[10px] font-bold px-2 py-0.5 md:px-2.5 md:py-1 tracking-[0.15em] md:tracking-widest uppercase shadow-sm">
+                    Pre-Order
+                </div>
+
+                <div>
+                    <a href="aden-hijab/informations/kemitraan.html" class="block relative bg-stone-200 overflow-hidden aspect-[3/4]">
+                        <img src="images/rambat-raya/sky-kids.webp" 
+                             alt="Koko Kids Rambat Raya" 
+                             class="w-full h-full object-cover transition duration-500">
+                        <img src="images/rambat-raya/sky-kids2.webp" 
+                             alt="Koko Kids Rambat Raya Hover" 
+                             class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-400 group-hover:opacity-100">
+                    </a>
+
+                    <div class="p-3 md:p-4 pb-2">
+                        <h4 class="text-[11px] md:text-sm font-medium text-stone-800 line-clamp-2">
+                            Koko Kids Lengan Panjang Rambat Raya
+                        </h4>
+                        <p class="text-stone-400 text-[9px] md:text-xs mt-1">Sky Blue</p>
+                        <p class="text-stone-800 text-[10px] md:text-sm font-semibold mt-1 tracking-tight">Rp 320.000</p>
+                    </div>
+                </div>
+
+                <div class="p-3 md:p-4 pt-2">
+                    <a href="aden-hijab/informations/kemitraan.html" 
+                       class="block w-full text-center bg-[#90753a] text-white text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] py-2.5 md:py-3 hover:bg-[#765919] transition-all duration-300 shadow-sm">
+                        Pesan Sekarang
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="relative bg-white overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] flex flex-col justify-between group border border-stone-100">
+                <div class="absolute top-2 left-2 md:top-3 md:left-3 z-10 bg-[#90753a] text-white 
+                            text-[7px] md:text-[10px] font-bold px-2 py-0.5 md:px-2.5 md:py-1 tracking-[0.15em] md:tracking-widest uppercase shadow-sm">
+                    Pre-Order
+                </div>
+
+                <div>
+                    <a href="aden-hijab/informations/kemitraan.html" class="block relative bg-stone-200 overflow-hidden aspect-[3/4]">
+                        <img src="images/amerta-laksmi/dark-crimson-koko-dad-panjang.webp" 
+                             alt="Koko Dewasa Amerta Laksmi" 
+                             class="w-full h-full object-cover transition duration-500">
+                        <img src="images/amerta-laksmi/dark-crimson-koko-dad-panjang4.webp" 
+                             alt="Koko Dewasa Amerta Laksmi Hover" 
+                             class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-400 group-hover:opacity-100">
+                    </a>
+
+                    <div class="p-3 md:p-4 pb-2">
+                        <h4 class="text-[11px] md:text-sm font-medium text-stone-800 line-clamp-2">
+                            Koko Dewasa Lengan Panjang Amerta Laksmi
+                        </h4>
+                        <p class="text-stone-400 text-[9px] md:text-xs mt-1">Dark Crimson</p>
+                        <p class="text-stone-800 text-[10px] md:text-sm font-semibold mt-1 tracking-tight">Rp 350.000</p>
+                    </div>
+                </div>
+
+                <div class="p-3 md:p-4 pt-2">
+                    <a href="aden-hijab/informations/kemitraan.html" 
+                       class="block w-full text-center bg-[#90753a] text-white text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] py-2.5 md:py-3 hover:bg-[#765919] transition-all duration-300 shadow-sm">
+                        Pesan Sekarang
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>    
 
 <!-------------------------------------------------------------------------LAST EID COLLECTIONS UPDATE-------------------------------------------------------------------------------->
 <main class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
@@ -1349,6 +1486,184 @@ const swiperamerta = new Swiper('.slider-amerta', {
 </div>                              
     </main>
 
+<!-------------------------------------------------------------------------VIDEO PORTRAIT / REELS SHOWCASE (5 KOLOM DESKTOP)-------------------------------------------------------------------------------->
+<section id="portrait-reels-section" class="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8 border-t border-stone-200/70 fade-up-element">
+    <!-- Header Section -->
+    <div class="text-center mb-8">
+        <span class="text-[10px] font-bold tracking-[0.25em] text-[#90753a] uppercase block mb-1">Aden Reels & Lookbook</span>
+        <h3 class="text-2xl text-stone-800 uppercase tracking-wide">Style In Motion</h3>
+    </div>
+
+    <!-- Container Video Portrait Berjejer Kesamping (Pas 5 Item di Desktop) -->
+    <div id="portrait-video-row" class="flex flex-row gap-4 md:gap-6 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory">
+        
+        <!-- Item 1: Video Auto-Play -->
+        <div onclick="toggleMutePortrait(this)" 
+             class="relative flex-none w-[44%] sm:w-[30%] md:w-[calc((100%-6rem)/5)] aspect-[9/16] bg-stone-900 rounded-xl overflow-hidden shadow-md group cursor-pointer snap-start">
+            <video src="video/ranaya_dress.mp4"
+                   class="portrait-autoplay-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                   muted loop playsinline preload="metadata"></video>
+            
+            <div class="sound-badge absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:scale-110">
+                <svg class="icon-muted w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg class="icon-unmuted w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-3.5 pointer-events-none">
+                <span class="text-[8px] text-[#e6cfa3] uppercase tracking-[0.2em] font-semibold"></span>
+                <h4 class="text-white text-xs font-medium mt-0.5 line-clamp-1">Ranaya Dress</h4>
+            </div>
+        </div>
+
+        <!-- Item 2: Video Auto-Play -->
+        <div onclick="toggleMutePortrait(this)" 
+             class="relative flex-none w-[44%] sm:w-[30%] md:w-[calc((100%-6rem)/5)] aspect-[9/16] bg-stone-900 rounded-xl overflow-hidden shadow-md group cursor-pointer snap-start">
+            <video src="video/nafas_pertama_prayer_set.mp4"
+                   class="portrait-autoplay-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                   muted loop playsinline preload="metadata"></video>
+            
+            <div class="sound-badge absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:scale-110">
+                <svg class="icon-muted w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg class="icon-unmuted w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-3.5 pointer-events-none">
+                <span class="text-[8px] text-[#e6cfa3] uppercase tracking-[0.2em] font-semibold"></span>
+                <h4 class="text-white text-xs font-medium mt-0.5 line-clamp-1">Ranaya Dress</h4>
+            </div>
+        </div>
+
+        <!-- Item 3: Video Auto-Play -->
+        <div onclick="toggleMutePortrait(this)" 
+             class="relative flex-none w-[44%] sm:w-[30%] md:w-[calc((100%-6rem)/5)] aspect-[9/16] bg-stone-900 rounded-xl overflow-hidden shadow-md group cursor-pointer snap-start">
+            <video src="video/altheria_series.mp4"
+                   class="portrait-autoplay-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                   muted loop playsinline preload="metadata"></video>
+            
+            <div class="sound-badge absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:scale-110">
+                <svg class="icon-muted w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg class="icon-unmuted w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-3.5 pointer-events-none">
+                <span class="text-[8px] text-[#e6cfa3] uppercase tracking-[0.2em] font-semibold"></span>
+                <h4 class="text-white text-xs font-medium mt-0.5 line-clamp-1">Ranaya Dress</h4>
+            </div>
+        </div>
+
+        <!-- Item 4: Video Auto-Play -->
+        <div onclick="toggleMutePortrait(this)" 
+             class="relative flex-none w-[44%] sm:w-[30%] md:w-[calc((100%-6rem)/5)] aspect-[9/16] bg-stone-900 rounded-xl overflow-hidden shadow-md group cursor-pointer snap-start">
+            <video src="video/rona_nirmala_sarimbit.mp4"
+                   class="portrait-autoplay-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                   muted loop playsinline preload="metadata"></video>
+            
+            <div class="sound-badge absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:scale-110">
+                <svg class="icon-muted w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg class="icon-unmuted w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-3.5 pointer-events-none">
+                <span class="text-[8px] text-[#e6cfa3] uppercase tracking-[0.2em] font-semibold"></span>
+                <h4 class="text-white text-xs font-medium mt-0.5 line-clamp-1">Ranaya Dress</h4>
+            </div>
+        </div>
+
+        <!-- Item 5: Video Auto-Play -->
+        <div onclick="toggleMutePortrait(this)" 
+             class="relative flex-none w-[44%] sm:w-[30%] md:w-[calc((100%-6rem)/5)] aspect-[9/16] bg-stone-900 rounded-xl overflow-hidden shadow-md group cursor-pointer snap-start">
+            <video src="video/ranaya_dress2.mp4"
+                   class="portrait-autoplay-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                   muted loop playsinline preload="metadata"></video>
+            
+            <div class="sound-badge absolute top-3 right-3 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:scale-110">
+                <svg class="icon-muted w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg class="icon-unmuted w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-3.5 pointer-events-none">
+                <span class="text-[8px] text-[#e6cfa3] uppercase tracking-[0.2em] font-semibold"></span>
+                <h4 class="text-white text-xs font-medium mt-0.5 line-clamp-1">Ranaya Dress</h4>
+            </div>
+        </div>
+
+        
+
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const videos = document.querySelectorAll('.portrait-autoplay-video');
+
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        videos.forEach(video => videoObserver.observe(video));
+    });
+
+    function toggleMutePortrait(card) {
+        const video = card.querySelector('video');
+        if (!video) return;
+
+        const iconMuted = card.querySelector('.icon-muted');
+        const iconUnmuted = card.querySelector('.icon-unmuted');
+
+        if (video.muted) {
+            document.querySelectorAll('.portrait-autoplay-video').forEach(v => {
+                v.muted = true;
+                const parent = v.parentElement;
+                parent.querySelector('.icon-muted')?.classList.remove('hidden');
+                parent.querySelector('.icon-unmuted')?.classList.add('hidden');
+            });
+
+            video.muted = false;
+            iconMuted.classList.add('hidden');
+            iconUnmuted.classList.remove('hidden');
+        } else {
+            video.muted = true;
+            iconMuted.classList.remove('hidden');
+            iconUnmuted.classList.add('hidden');
+        }
+    }
+</script>
+
+<!-------------------------------------------------------------------------FOOTER CAPTION-------------------------------------------------------------------------------->
 
 <section class="bg-white py-5 md:py-7 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 md:px-10">
