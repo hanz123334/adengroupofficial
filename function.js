@@ -928,7 +928,8 @@ const products = [
         colour: 'Eboni', 
         price: 'Rp 135.000 - Rp 570.000'
     },
-
+    {
+     
 document.addEventListener('DOMContentLoaded', () => {
     const inputDT = document.getElementById('input-desktop');
     const inputMB = document.getElementById('input-mobile');
