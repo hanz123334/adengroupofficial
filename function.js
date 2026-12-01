@@ -2,7 +2,7 @@
 ////////////////////////////////////////////////////////////////////////* SCRIPT TOMBOL SEARCH *//////////////////////////////////////////////////////////////////////////
 const products = [
 
-    // AMERTA LAKSMI
+     // AMERTA LAKSMI
 
     { 
         name: 'Dress Kids Lengan Panjang Amerta Laksmi', 
@@ -548,7 +548,7 @@ const products = [
         price: 'Rp 125.000 - Rp 540.000'
     },
     { 
-        name: 'Dress Kids Lengan Pendek Rambat Raya', 
+        name: 'Dress Style 1 Rambat Raya', 
         brand: 'ADEN HIJAB',
         url: '/aden-hijab/products/rambat-raya-dress-style1=ivory.html', 
         img: '../../images/rambat-raya/ivory-style-1-4.webp',
@@ -592,7 +592,342 @@ const products = [
         colour: 'Sky Blue', 
         price: 'Rp 645.000'
     },
-];
+    { 
+        name: 'Dress Style 1 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style1-set-scarf=ivory.html', 
+        img: '../../images/rambat-raya/ivory-style-1_.webp',
+        imgHover: '../../images/rambat-raya/ivory-style-1-2.webp',
+        colour: 'Ivory', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 1 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style1-set-scarf=dark-mahogany.html', 
+        img: '../../images/rambat-raya/dark-style-1-2.webp',
+        imgHover: '../../images/rambat-raya/dark-style-1-1.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 1 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style1-set-scarf=Maple.html', 
+        img: '../../images/rambat-raya/maple-st-1.webp',
+        imgHover: '../../images/rambat-raya/maple-st-12.webp',
+        colour: 'Maple', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 1 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style1-set-scarf=shadow.html', 
+        img: '../../images/rambat-raya/shadow-sty-13.webp',
+        imgHover: '../../images/rambat-raya/shadow-sty-14.webp',
+        colour: 'Shadow', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 1 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style1-set-scarf=sky-blue.html', 
+        img: '../../images/rambat-raya/ivory-style-2-4.webp',
+        imgHover: '../../images/rambat-raya/ivory-style-2-5.webp',
+        colour: 'Ivory', 
+        price: 'Rp 595.000'
+    },
+    { 
+        name: 'Dress Style 2 Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2=ivory.html', 
+        img: '../../images/rambat-raya/sky-blue-st-1.webp',
+        imgHover: '../../images/rambat-raya/sky-blue-st-12.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 2 Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2=dark-mahogany.html', 
+        img: '../../images/rambat-raya/dark-style-2-7.webp',
+        imgHover: '../../images/rambat-raya/dark-style-2-6.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 2 Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2=Maple.html', 
+        img: '../../images/rambat-raya/maple-st-2-4.webp',
+        imgHover: '../../images/rambat-raya/maple-st-2-6.webp',
+        colour: 'Maple', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 2 Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2=shadow.html', 
+        img: '../../images/rambat-raya/shadow-sty-24.webp',
+        imgHover: '../../images/rambat-raya/shadow-sty-25.webp',
+        colour: 'Shadow', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 2 Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2=sky-blue.html', 
+        img: '../../images/rambat-raya/sky-blue-st-21.webp',
+        imgHover: '../../images/rambat-raya/sky-blue-st-2.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 790.000'
+    },
+    { 
+        name: 'Dress Style 2 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2-set-scarf=ivory.html', 
+        img: '../../images/rambat-raya/ivory-style-2-1.webp',
+        imgHover: '../../images/rambat-raya/ivory-style-2_.webp',
+        colour: 'Ivory', 
+        price: 'Rp 740.000'
+    },
+    { 
+        name: 'Dress Style 2 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2-set-scarf=dark-mahogany.html', 
+        img: '../../images/rambat-raya/dark-style-2-1.webp',
+        imgHover: '../../images/rambat-raya/dark-style-2-3.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 740.000'
+    },
+    { 
+        name: 'Dress Style 2 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2-set-scarf=Maple.html', 
+        img: '../../images/rambat-raya/maple-st-2_.webp',
+        imgHover: '../../images/rambat-raya/maple-st-2-1.webp',
+        colour: 'Maple', 
+        price: 'Rp 740.000'
+    },
+    { 
+        name: 'Dress Style 2 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2-set-scarf=shadow.html', 
+        img: '../../images/rambat-raya/shadow-sty-2.webp',
+        imgHover: '../../images/rambat-raya/shadow-sty-22.webp',
+        colour: 'Shadow', 
+        price: 'Rp 740.000'
+    },
+    { 
+        name: 'Dress Style 2 Set Scarf Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-dress-style2-set-scarf=sky-blue.html', 
+        img: '../../images/rambat-raya/sky-blue-st-24.webp',
+        imgHover: '../../images/rambat-raya/sky-blue-st-23.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 740.000'
+    },
+    { 
+        name: 'Koko Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-panjang=ivory.html', 
+        img: '../../images/rambat-raya/ivory-koko-panjang.webp',
+        imgHover: '../../images/rambat-raya/ivory-koko-panjang2.webp',
+        colour: 'Ivory', 
+        price: 'Rp 415.000'
+    },
+    { 
+        name: 'Koko Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-panjang=dark-mahogany.html', 
+        img: '../../images/rambat-raya/koko-mahogani-panjang.webp',
+        imgHover: '../../images/rambat-raya/koko-mahogani-panjang3.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 415.000'
+    },
+    { 
+        name: 'Koko Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-panjang=maple.html', 
+        img: '../../images/rambat-raya/maple-lengan-panjang2.webp',
+        imgHover: '../../images/rambat-raya/maple-lengan-panjang.webp',
+        colour: 'Maple', 
+        price: 'Rp 415.000'
+    },
+    { 
+        name: 'Koko Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-panjang=shadow.html', 
+        img: '../../images/rambat-raya/shadow-lengan-panjang.webp',
+        imgHover: '../../images/rambat-raya/shadow-lengan-panjang2.webp',
+        colour: 'Shadow', 
+        price: 'Rp 415.000'
+    },
+    { 
+        name: 'Koko Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-panjang=sky-blue.html', 
+        img: '../../images/rambat-raya/sky-koko-dad-panjang1.webp',
+        imgHover: '../../images/rambat-raya/sky-koko-dad-panjang3.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 415.000'
+    },
+    { 
+        name: 'Koko Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-pendek=ivory.html', 
+        img: '../../images/rambat-raya/ivory-koko-pendek.webp',
+        imgHover: '../../images/rambat-raya/ivory-koko-pendek2.webp',
+        colour: 'Ivory', 
+        price: 'Rp 405.000'
+    },
+    { 
+        name: 'Koko Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-pendek=dark-mahogany.html', 
+        img: '../../images/rambat-raya/koko-mahogani-pdk.webp',
+        imgHover: '../../images/rambat-raya/koko-mahogani-pdk1.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 405.000'
+    },
+    { 
+        name: 'Koko Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-pendek=maple.html', 
+        img: '../../images/rambat-raya/maple-lengan-pendek1.webp',
+        imgHover: '../../images/rambat-raya/maple-lengan-pendek3.webp',
+        colour: 'Maple', 
+        price: 'Rp 405.000'
+    },
+    { 
+        name: 'Koko Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-pendek=shadow.html', 
+        img: '../../images/rambat-raya/shadow-lengan-pendek.webp',
+        imgHover: '../../images/rambat-raya/shadow-lengan-pendek1.webp',
+        colour: 'Shadow', 
+        price: 'Rp 405.000'
+    },
+    { 
+        name: 'Koko Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-lengan-pendek=sky-blue.html', 
+        img: '../../images/rambat-raya/sky-pendek1.webp',
+        imgHover: '../../images/rambat-raya/sky-pendek3.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 405.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-panjang=ivory.html', 
+        img: '../../images/rambat-raya/ivory-koko-kids.webp',
+        imgHover: '../../images/rambat-raya/ivory-koko-kids2.webp',
+        colour: 'Ivory', 
+        price: 'Rp 320.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-panjang=dark-mahogany.html', 
+        img: '../../images/rambat-raya/koko-mahogani-Kids3.webp',
+        imgHover: '../../images/rambat-raya/koko-mahogani-Kids1.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 320.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-panjang=maple.html', 
+        img: '../../images/rambat-raya/maple-kids.webp',
+        imgHover: '../../images/rambat-raya/maple-kids3.webp',
+        colour: 'Maple', 
+        price: 'Rp 320.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-panjang=shadow.html', 
+        img: '../../images/rambat-raya/shadow-kids2.webp',
+        imgHover: '../../images/rambat-raya/shadow-kids1.webp',
+        colour: 'Shadow', 
+        price: 'Rp 320.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Panjang Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-panjang=sky-blue.html', 
+        img: '../../images/rambat-raya/sky-kids1.webp',
+        imgHover: '../../images/rambat-raya/sky-kids3.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 320.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-pendek=ivory.html', 
+        img: '../../images/rambat-raya/ivory-koko-kids.webp',
+        imgHover: '../../images/rambat-raya/ivory-koko-kids2.webp',
+        colour: 'Ivory', 
+        price: 'Rp 310.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-pendek=dark-mahogany.html', 
+        img: '../../images/rambat-raya/koko-mahogani-Kids3.webp',
+        imgHover: '../../images/rambat-raya/koko-mahogani-Kids1.webp',
+        colour: 'Dark Mahogany', 
+        price: 'Rp 310.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-pendek=maple.html', 
+        img: '../../images/rambat-raya/maple-kids.webp',
+        imgHover: '../../images/rambat-raya/maple-kids3.webp',
+        colour: 'Maple', 
+        price: 'Rp 310.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-pendek=shadow.html', 
+        img: '../../images/rambat-raya/shadow-kids2.webp',
+        imgHover: '../../images/rambat-raya/shadow-kids1.webp',
+        colour: 'Shadow', 
+        price: 'Rp 310.000'
+    },
+    { 
+        name: 'Koko Kids Lengan Pendek Rambat Raya', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/rambat-raya-koko-kids-lengan-pendek=sky-blue.html', 
+        img: '../../images/rambat-raya/sky-kids1.webp',
+        imgHover: '../../images/rambat-raya/sky-kids3.webp',
+        colour: 'Sky Blue', 
+        price: 'Rp 310.000'
+    },
+
+    // SANDHANGAN JIWA
+
+    { 
+        name: 'Dress Kids Lengan Panjang Sandhangan Jiwa', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/sandhangan-jiwa-dress-kids-lengan-panjang=eboni.html', 
+        img: '../../images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-00-01-instagram.webp',
+        imgHover: '../../images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-00-04-instagram.webp',
+        colour: 'Eboni', 
+        price: 'Rp 135.000 - Rp 570.000'
+    },
+    { 
+        name: 'Dress Kids Lengan Panjang Sandhangan Jiwa', 
+        brand: 'ADEN HIJAB',
+        url: '/aden-hijab/products/sandhangan-jiwa-dress-kids-lengan-panjang=eboni.html', 
+        img: '../../images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-00-01-instagram.webp',
+        imgHover: '../../images/sandhangan-jiwa/Screenshot-2026-03-16-at-11-00-04-instagram.webp',
+        colour: 'Eboni', 
+        price: 'Rp 135.000 - Rp 570.000'
+    },
 
 document.addEventListener('DOMContentLoaded', () => {
     const inputDT = document.getElementById('input-desktop');
